@@ -4,6 +4,10 @@
     {
       "src": "/webhook/order-paid",
       "dest": "/api/order-paid"
+    },
+    {
+      "src": "/webhook/order-updated",
+      "dest": "/api/order-updated"
     }
   ]
 }

@@ -6,7 +6,6 @@ const redis = new Redis({
 });
 
 module.exports = async (req, res) => {
-  // Só aceita POST
   if (req.method !== "POST") {
     return res.status(200).json({ status: "ok", message: "Webhook endpoint ativo" });
   }
@@ -20,7 +19,6 @@ module.exports = async (req, res) => {
 
     const numeroPedido = pedido.name || "#" + pedido.order_number;
 
-    // Monta dados resumidos do pedido
     const dados = {
       numero: numeroPedido,
       nome: pedido.customer ? (pedido.customer.first_name || "") : "",
@@ -36,7 +34,6 @@ module.exports = async (req, res) => {
       timestamp: Date.now(),
     };
 
-    // Salva na fila do Redis (lista chamada "fila_pedidos")
     await redis.lpush("fila_pedidos", JSON.stringify(dados));
 
     console.log("Pedido recebido: " + numeroPedido);
